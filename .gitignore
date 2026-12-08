@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+# Do not republish raw SMS text or unsafe model binaries in a public repo.
+data/spam.csv
+results/model.joblib
+.DS_Store
