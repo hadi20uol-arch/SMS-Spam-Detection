@@ -58,6 +58,8 @@ def vectorizer(kind='tfidf'):
                min_df=2, ngram_range=(1,2), max_features=20000)
 
 def candidates():
+  # Model selection (Zaid): every candidate is tuned with 3-fold stratified
+    # GridSearchCV on training data only; the highest mean spam F1 wins.
     """Small hyperparameter grids; features are fitted on training folds only."""
     def pipe(model, kind='tfidf'):
         return Pipeline([('features',vectorizer(kind)),('classifier',model)])
