@@ -20,7 +20,8 @@ class ProjectTests(unittest.TestCase):
             with self.subTest(bad=str(type(bad))):
                 with self.assertRaises(ValueError): predict_messages(self.model,bad)
     def test_csv(self): self.assertEqual(parse_csv('message\n"Hello, friend"\n'),['Hello, friend'])
-    def test_bad_csv(self):
+    def test_bad_csv(self):def test_www_url(self):
+        self.assertEqual(preprocess('Go to www.prize.com now').split(),['go','to','urltoken','now'])
         with self.assertRaises(ValueError): parse_csv('wrong\nhello\n')
     def test_metrics(self):
         d=json.loads((ROOT/'results'/'metrics.json').read_text()); chosen=d['selected_model']; self.assertEqual(chosen,max(d['models'],key=lambda n:d['models'][n]['cv_f1'])); self.assertEqual(sum(sum(r) for r in d['models'][chosen]['confusion_matrix']),d['split']['test_rows'])
