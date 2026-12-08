@@ -1,0 +1,193 @@
+{
+  "dataset": {
+    "source_sha256": "440e6ea9fa825578abfdd7b7932ef8393d72ef86c0c33f64676705ce40b1dfc2",
+    "raw_rows": 5572,
+    "raw_counts": {
+      "ham": 4825,
+      "spam": 747
+    },
+    "overflow_rows": 50,
+    "invalid_rows": 0,
+    "conflicting_rows_removed": 0,
+    "duplicates_removed": 415,
+    "clean_rows": 5157,
+    "clean_counts": {
+      "ham": 4515,
+      "spam": 642
+    }
+  },
+  "split": {
+    "seed": 42,
+    "train_rows": 4125,
+    "test_rows": 1032,
+    "train_counts": {
+      "ham": 3611,
+      "spam": 514
+    },
+    "test_counts": {
+      "ham": 904,
+      "spam": 128
+    },
+    "test_size": 0.2,
+    "folds": 3
+  },
+  "selection_metric": "mean stratified CV spam F1",
+  "selected_model": "Count + Naive Bayes",
+  "models": {
+    "Majority baseline": {
+      "cv_f1": 0.0,
+      "cv_std": 0.0,
+      "params": {},
+      "training_seconds": 1.219,
+      "accuracy": 0.875968992248062,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.12403100775193798,
+      "confusion_matrix": [
+        [
+          904,
+          0
+        ],
+        [
+          128,
+          0
+        ]
+      ]
+    },
+    "Count + Naive Bayes": {
+      "cv_f1": 0.9517301006134753,
+      "cv_std": 0.0011255779800177605,
+      "params": {
+        "classifier__alpha": 0.5,
+        "features__ngram_range": [
+          1,
+          1
+        ]
+      },
+      "training_seconds": 4.382,
+      "accuracy": 0.9893410852713178,
+      "precision": 0.968,
+      "recall": 0.9453125,
+      "f1": 0.9565217391304348,
+      "roc_auc": 0.981618155420354,
+      "average_precision": 0.9639429493791263,
+      "confusion_matrix": [
+        [
+          900,
+          4
+        ],
+        [
+          7,
+          121
+        ]
+      ]
+    },
+    "TF-IDF + Naive Bayes": {
+      "cv_f1": 0.9503534866482489,
+      "cv_std": 0.005735034541030593,
+      "params": {
+        "classifier__alpha": 0.1,
+        "features__ngram_range": [
+          1,
+          2
+        ]
+      },
+      "training_seconds": 4.723,
+      "accuracy": 0.9893410852713178,
+      "precision": 0.9915966386554622,
+      "recall": 0.921875,
+      "f1": 0.9554655870445344,
+      "roc_auc": 0.9884108821902655,
+      "average_precision": 0.9707151388688413,
+      "confusion_matrix": [
+        [
+          903,
+          1
+        ],
+        [
+          10,
+          118
+        ]
+      ]
+    },
+    "Logistic regression": {
+      "cv_f1": 0.9511008554090532,
+      "cv_std": 0.004262466785076605,
+      "params": {
+        "classifier__C": 5
+      },
+      "training_seconds": 3.782,
+      "accuracy": 0.9893410852713178,
+      "precision": 0.975609756097561,
+      "recall": 0.9375,
+      "f1": 0.9561752988047809,
+      "roc_auc": 0.9981592228982301,
+      "average_precision": 0.9902684822035264,
+      "confusion_matrix": [
+        [
+          901,
+          3
+        ],
+        [
+          8,
+          120
+        ]
+      ]
+    },
+    "Linear SVM": {
+      "cv_f1": 0.9511008554090532,
+      "cv_std": 0.004262466785076605,
+      "params": {
+        "classifier__C": 0.25
+      },
+      "training_seconds": 2.921,
+      "accuracy": 0.9883720930232558,
+      "precision": 0.967741935483871,
+      "recall": 0.9375,
+      "f1": 0.9523809523809523,
+      "roc_auc": 0.9981246543141593,
+      "average_precision": 0.9909216975593014,
+      "confusion_matrix": [
+        [
+          900,
+          4
+        ],
+        [
+          8,
+          120
+        ]
+      ]
+    },
+    "Random forest": {
+      "cv_f1": 0.9052819298102316,
+      "cv_std": 0.011122413909398382,
+      "params": {
+        "classifier__max_depth": 40
+      },
+      "training_seconds": 10.538,
+      "accuracy": 0.9825581395348837,
+      "precision": 1.0,
+      "recall": 0.859375,
+      "f1": 0.9243697478991597,
+      "roc_auc": 0.9963875829646018,
+      "average_precision": 0.9886911503958897,
+      "confusion_matrix": [
+        [
+          904,
+          0
+        ],
+        [
+          18,
+          110
+        ]
+      ]
+    }
+  },
+  "versions": {
+    "scikit_learn": "1.8.0",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5"
+  }
+}

@@ -1,0 +1,12 @@
+source_row,label,predicted,characters
+3360,spam,ham,78
+4862,ham,spam,22
+685,spam,ham,158
+2403,spam,ham,152
+4298,spam,ham,138
+3894,ham,spam,30
+5372,spam,ham,139
+2431,spam,ham,152
+4949,spam,ham,137
+1291,ham,spam,70
+575,ham,spam,22
